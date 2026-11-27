@@ -1,0 +1,31 @@
+/*
+ * Merge these settings into a project-local SEGGER_RTT_Conf.h.
+ * Do not blindly replace the complete official configuration header.
+ */
+
+#define BUFFER_SIZE_UP                 (1024)
+#define BUFFER_SIZE_DOWN               (16)
+#define SEGGER_RTT_MODE_DEFAULT        SEGGER_RTT_MODE_NO_BLOCK_SKIP
+
+#define SEGGER_RTT_SECTION             ".rtt_cb"
+#define SEGGER_RTT_BUFFER_SECTION      ".rtt_buf"
+
+/*
+ * STM32H723 / Cortex-M7 Cache note:
+ * If D-Cache is enabled, configure the RTT memory as non-cacheable via MPU
+ * (or provide a valid uncached alias), align/pad RTT objects to cache-line
+ * size, and perform the required cache maintenance before first RTT use.
+ *
+ * The following values are an example only and must match your MPU design.
+ * Setting UNCACHED_OFF to 0 does NOT itself make memory non-cacheable.
+ */
+/*
+#define SEGGER_RTT_CPU_CACHE_LINE_SIZE (32)
+#define SEGGER_RTT_UNCACHED_OFF        (0)
+*/
+
+/*
+ * For FreeRTOS multi-task writers, funnel output through one logger task
+ * (recommended), or configure SEGGER_RTT_LOCK/UNLOCK for your exact port.
+ * Do not use task critical-section macros from ISR context.
+ */
